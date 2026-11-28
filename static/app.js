@@ -1,4 +1,4 @@
-/* LeadHunter Pro — Frontend Logic */
+/* LeadHunter Pro - Frontend Logic */
 
 let currentSearchId = null;
 let currentLeads = [];
@@ -226,7 +226,7 @@ async function showLeadDetail(leadId) {
 
     const websiteInfo = lead.website
         ? `<a href="${lead.website}" target="_blank">${lead.website}</a>`
-        : '<span style="color:var(--success)">No Website — OPPORTUNITY!</span>';
+        : '<span style="color:var(--success)">No Website - OPPORTUNITY!</span>';
 
     const mapsLink = raw.maps_url
         ? `<a href="${raw.maps_url}" target="_blank">📍 Open in Google Maps</a>`
@@ -276,12 +276,12 @@ async function showLeadDetail(leadId) {
         ` : ''}
         ${!reportBullets && !lead.website ? `
             <div style="padding:16px;border-radius:8px;background:rgba(255,107,107,0.1);border:1px solid rgba(255,107,107,0.3);margin-bottom:16px">
-                <h4 style="color:var(--hot);margin-bottom:8px">🔥 NO WEBSITE — Best Lead Type</h4>
+                <h4 style="color:var(--hot);margin-bottom:8px">🔥 NO WEBSITE - Best Lead Type</h4>
                 <ul style="list-style:none;padding:0;font-size:13px">
                     <li>• They have NO online presence at all</li>
                     <li>• ${lead.review_count || 0} Google reviews proves they have students</li>
                     <li>• Competitors with websites are stealing their students</li>
-                    <li>• Pitch: "You have ${lead.review_count || 0} reviews but no website — students searching online go to your competitor"</li>
+                    <li>• Pitch: "You have ${lead.review_count || 0} reviews but no website - students searching online go to your competitor"</li>
                 </ul>
             </div>
         ` : ''}`;
@@ -321,7 +321,7 @@ async function resumeSearch(searchId, e) {
         if (data.error) throw new Error(data.error);
         currentSearchId = searchId;
         document.getElementById('progressMessage').textContent =
-            `Resuming — ${data.saved_leads} leads found, processing...`;
+            `Resuming - ${data.saved_leads} leads found, processing...`;
         pollProgress(searchId);
     } catch (err) {
         alert('Resume failed: ' + err.message);
@@ -355,7 +355,7 @@ async function rescanSearch(searchId, e) {
         if (data.error) throw new Error(data.error);
         currentSearchId = searchId;
         document.getElementById('progressMessage').textContent =
-            `🔍 Re-scanning — skipping ${data.existing} already known businesses...`;
+            `🔍 Re-scanning - skipping ${data.existing} already known businesses...`;
         pollProgress(searchId);
     } catch (err) {
         alert('Re-scan failed: ' + err.message);
@@ -444,7 +444,7 @@ function renderCallingStep(wa, mapsUrl, stats) {
         // Step 2: Business details
         const websiteInfo = lead.website
             ? `<a href="${lead.website}" target="_blank" style="color:var(--accent)">${lead.website}</a>`
-            : '<span style="color:#34c759">No Website — OPPORTUNITY!</span>';
+            : '<span style="color:#34c759">No Website - OPPORTUNITY!</span>';
         const reportBullets = (wa.detailed_report || []).map(r => `<li style="margin-bottom:4px">${r}</li>`).join('');
         const recBullets = (wa.recommendations || []).map(r => `<li style="margin-bottom:4px;color:var(--accent)">${r}</li>`).join('');
 

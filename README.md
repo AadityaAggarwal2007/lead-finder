@@ -47,14 +47,14 @@ Open **http://localhost:8000** → Search → Start Calling 🚀
 
 ### Pipeline Steps
 
-1. **Search** — You enter "Dentist" + "Delhi"
-2. **Area Expansion** — System expands into 51 ranked sub-areas (GK first, Shahdara last)
-3. **Phase 1** — Scrolls Google Maps in each area, collects all business URLs
-4. **Phase 2** — Visits each URL with 8 parallel workers, extracts full details
-5. **Filter** — Skips businesses with <20 Google reviews (configurable)
-6. **Website Analysis** — Checks each business's website quality (20 concurrent)
-7. **Scoring** — Runs the v3 algorithm (219K leads/sec) on every lead
-8. **CRM** — Sorted by score, premium-area leads on top, ready to call
+1. **Search** - You enter "Dentist" + "Delhi"
+2. **Area Expansion** - System expands into 51 ranked sub-areas (GK first, Shahdara last)
+3. **Phase 1** - Scrolls Google Maps in each area, collects all business URLs
+4. **Phase 2** - Visits each URL with 8 parallel workers, extracts full details
+5. **Filter** - Skips businesses with <20 Google reviews (configurable)
+6. **Website Analysis** - Checks each business's website quality (20 concurrent)
+7. **Scoring** - Runs the v3 algorithm (219K leads/sec) on every lead
+8. **CRM** - Sorted by score, premium-area leads on top, ready to call
 
 ---
 
@@ -76,7 +76,7 @@ Every lead gets a score from 5-98 based on **7 pillars**:
 
 | Business | Score | Verdict | Why |
 |----------|-------|---------|-----|
-| GK Dentist, no website, 400 reviews, running ads | **98** | 🔥 HOT | Dream lead — money + intent + no site |
+| GK Dentist, no website, 400 reviews, running ads | **98** | 🔥 HOT | Dream lead - money + intent + no site |
 | Bandra Salon with Wix site, 200 reviews | **89** | 🔥 HOT | Free site = upgrade pitch |
 | Practo-listed doctor, Jubilee Hills | **81** | 🔥 HOT | Practo ≠ real website |
 | Good website (78/100), Koramangala | **64** | 🟡 WARM | Already has decent site |
@@ -85,10 +85,10 @@ Every lead gets a score from 5-98 based on **7 pillars**:
 
 ### Smart Features
 
-- **Free site detection** — Wix, WordPress.com, Facebook, Practo, Zomato links treated as "no real website"
-- **Low-value category penalty** — Grocery, plumber, tailor, mechanic = auto-deprioritized
-- **Area bonus cap** — Great website (75+) doesn't benefit from premium area boost
-- **Logarithmic reviews** — Going 20→100 reviews matters more than 500→1000
+- **Free site detection** - Wix, WordPress.com, Facebook, Practo, Zomato links treated as "no real website"
+- **Low-value category penalty** - Grocery, plumber, tailor, mechanic = auto-deprioritized
+- **Area bonus cap** - Great website (75+) doesn't benefit from premium area boost
+- **Logarithmic reviews** - Going 20→100 reviews matters more than 500→1000
 
 ---
 
@@ -114,11 +114,11 @@ Every lead gets a score from 5-98 based on **7 pillars**:
 Access at **http://localhost:8000/crm/{search_id}**
 
 ### Features
-- **Status Categories** — Hot 🔥, Call Later 🕐, Not Picked 📵, Transferred ↗️, Not Happening ❌
-- **Pagination** — Loads 100 leads at a time (handles 26K+ without lag)
-- **Notes** — Add notes per lead that persist across status changes
-- **Start Calling** — One-click calling flow with categorization buttons
-- **Live Stats** — Real-time count of each status category
+- **Status Categories** - Hot 🔥, Call Later 🕐, Not Picked 📵, Transferred ↗️, Not Happening ❌
+- **Pagination** - Loads 100 leads at a time (handles 26K+ without lag)
+- **Notes** - Add notes per lead that persist across status changes
+- **Start Calling** - One-click calling flow with categorization buttons
+- **Live Stats** - Real-time count of each status category
 
 ---
 

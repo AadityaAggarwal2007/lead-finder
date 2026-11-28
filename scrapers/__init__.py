@@ -1,1 +1,1 @@
-# LeadHunter Pro — Scrapers Package
+# LeadHunter Pro - Scrapers Package

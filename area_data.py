@@ -1,11 +1,11 @@
 """
-LeadHunter Pro — Area Intelligence Engine
+LeadHunter Pro - Area Intelligence Engine
 Comprehensive area/locality data ranked by affluence tiers.
 
-Tier 1: Premium/Posh — Businesses here WILL buy websites (high income, brand-conscious)
-Tier 2: Upper-Middle — Good prospects, established businesses
-Tier 3: Middle — Some potential, volume play
-Tier 4: Budget — Skip (businesses won't invest in websites)
+Tier 1: Premium/Posh - Businesses here WILL buy websites (high income, brand-conscious)
+Tier 2: Upper-Middle - Good prospects, established businesses
+Tier 3: Middle - Some potential, volume play
+Tier 4: Budget - Skip (businesses won't invest in websites)
 
 The scraper processes Tier 1 → Tier 2 → Tier 3 in order.
 Tier 4 is never scraped unless explicitly requested.
@@ -360,7 +360,7 @@ def get_ranked_areas(location: str, max_tier: int = 3) -> list:
     Returns areas from Tier 1 through max_tier.
     
     Special locations:
-        "all tier 1" / "all premium" — returns Tier 1 from ALL cities
+        "all tier 1" / "all premium" - returns Tier 1 from ALL cities
     
     Args:
         location: City name (e.g. "Delhi", "Mumbai") or "all tier 1"

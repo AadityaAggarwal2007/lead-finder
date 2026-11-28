@@ -1,5 +1,5 @@
 """
-LeadHunter Pro — JustDial Scraper
+LeadHunter Pro - JustDial Scraper
 Extracts business listings from JustDial search results.
 Note: JustDial has heavy anti-bot protection. Uses Playwright stealth.
 """

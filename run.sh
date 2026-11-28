@@ -1,5 +1,5 @@
 #!/bin/bash
-# LeadHunter Pro — Launch Script
+# LeadHunter Pro - Launch Script
 
 # Load env vars
 if [ -f .env ]; then

@@ -1,5 +1,5 @@
 """
-LeadHunter Pro — Main Application
+LeadHunter Pro - Main Application
 FastAPI backend serving the dashboard and running scrape jobs.
 """
 
@@ -95,7 +95,7 @@ async def get_search_progress(search_id: int):
 
 @app.get("/api/search/{search_id}/leads")
 async def get_leads(search_id: int, limit: int = 100, offset: int = 0):
-    """Get leads for a search, sorted by AI score — paginated."""
+    """Get leads for a search, sorted by AI score - paginated."""
     async with aiosqlite.connect(db.DB_PATH) as conn:
         conn.row_factory = aiosqlite.Row
         # Get total count
@@ -136,7 +136,7 @@ async def delete_search(search_id: int):
 
 @app.post("/api/search/{search_id}/resume")
 async def resume_search(search_id: int, background_tasks: BackgroundTasks):
-    """Resume an interrupted search — runs website analysis + AI scoring on unprocessed leads."""
+    """Resume an interrupted search - runs website analysis + AI scoring on unprocessed leads."""
     search = await db.get_search_by_id(search_id)
     if not search:
         return JSONResponse({"error": "Search not found"}, status_code=404)
@@ -147,7 +147,7 @@ async def resume_search(search_id: int, background_tasks: BackgroundTasks):
 
     search_progress[search_id] = {
         "status": "running", "stage": "resuming", "progress": 0, "total": saved,
-        "message": f"Resuming — {saved} leads found in database...", "logs": [],
+        "message": f"Resuming - {saved} leads found in database...", "logs": [],
     }
 
     background_tasks.add_task(resume_search_pipeline, search_id)
@@ -155,7 +155,7 @@ async def resume_search(search_id: int, background_tasks: BackgroundTasks):
 
 
 async def resume_search_pipeline(search_id: int):
-    """Resume pipeline — only runs website analysis and AI scoring on unprocessed leads."""
+    """Resume pipeline - only runs website analysis and AI scoring on unprocessed leads."""
     try:
         search = await db.get_search_by_id(search_id)
         search_location = search["location"] if search else ""
@@ -219,7 +219,7 @@ async def resume_search_pipeline(search_id: int):
         search_progress[search_id] = {
             "status": "error", "stage": "error",
             "progress": saved, "total": saved,
-            "message": f"Resume error: {str(e)} — {saved} leads still safe",
+            "message": f"Resume error: {str(e)} - {saved} leads still safe",
             "logs": search_progress.get(search_id, {}).get("logs", []),
         }
 
@@ -303,7 +303,7 @@ async def rescan_search(search_id: int, background_tasks: BackgroundTasks):
 
     search_progress[search_id] = {
         "status": "running", "stage": "google_maps", "progress": 0, "total": 0,
-        "message": f"Re-scanning — skipping {existing_count} already known businesses...",
+        "message": f"Re-scanning - skipping {existing_count} already known businesses...",
         "logs": [],
     }
     background_tasks.add_task(
@@ -332,7 +332,7 @@ async def rescan_pipeline(search_id: int, query: str, location: str, skip_urls: 
 
         for q_idx, single_query in enumerate(queries):
             await progress_cb("google_maps", q_idx, len(queries),
-                              f"🔄 Re-scan '{single_query}' ({q_idx+1}/{len(queries)}) — skipping {len(skip_urls)} known")
+                              f"🔄 Re-scan '{single_query}' ({q_idx+1}/{len(queries)}) - skipping {len(skip_urls)} known")
             gm_leads, scraped_urls = await scrape_google_maps(
                 single_query, location, max_results=99999,
                 progress_cb=progress_cb, skip_urls=skip_urls,
@@ -374,7 +374,7 @@ async def rescan_pipeline(search_id: int, query: str, location: str, skip_urls: 
         print(f"[Rescan] Error: {e}")
         search_progress[search_id] = {
             "status": "error", "stage": "error", "progress": saved, "total": saved,
-            "message": f"Re-scan error: {str(e)} — {saved} leads still safe",
+            "message": f"Re-scan error: {str(e)} - {saved} leads still safe",
             "logs": search_progress.get(search_id, {}).get("logs", []),
         }
 
@@ -420,7 +420,7 @@ async def export_csv(search_id: int):
 
     output.seek(0)
     search = await db.get_search_by_id(search_id)
-    # Sanitize filename — remove commas and special chars that break headers
+    # Sanitize filename - remove commas and special chars that break headers
     safe_query = search['query'].replace(",", "_").replace(" ", "_")[:50]
     safe_loc = search['location'].replace(",", "_").replace(" ", "_")
     filename = f"leads_{safe_query}_{safe_loc}.csv"
@@ -479,7 +479,7 @@ async def get_call_stats(search_id: int):
 
 @app.get("/api/search/{search_id}/leads-by-status")
 async def get_leads_by_status(search_id: int, status: str = "all", limit: int = 100, offset: int = 0):
-    """Get leads filtered by call status for CRM tabs — paginated."""
+    """Get leads filtered by call status for CRM tabs - paginated."""
     async with aiosqlite.connect(db.DB_PATH) as conn:
         conn.row_factory = aiosqlite.Row
         if status == "all":
@@ -552,7 +552,7 @@ async def run_search_pipeline(search_id: int, query: str, location: str, radius_
                 # Merge Phase 1 URLs into known set (these match Phase 1 URLs of next query)
                 known_urls.update(scraped_urls)
 
-                # Phase 1 already filtered <MIN_REVIEWS at URL level — safety net re-check
+                # Phase 1 already filtered <MIN_REVIEWS at URL level - safety net re-check
                 qualified = [l for l in gm_leads if (l.get("review_count") or 0) >= MIN_REVIEWS]
                 skipped = len(gm_leads) - len(qualified)
                 await progress_cb("saving", 0, len(qualified),
@@ -614,7 +614,7 @@ async def run_search_pipeline(search_id: int, query: str, location: str, radius_
                               f"✅ Website analysis SAVED for {len(leads_with_sites)} leads")
 
         # ══════════════════════════════════════════════
-        # Stage 5: Formula Scoring (FREE — no AI tokens!)
+        # Stage 5: Formula Scoring (FREE - no AI tokens!)
         # ══════════════════════════════════════════════
         await progress_cb("scoring", 0, len(all_leads), "Scoring leads (formula-based, instant)...")
 
@@ -655,11 +655,11 @@ async def run_search_pipeline(search_id: int, query: str, location: str, radius_
 
     except Exception as e:
         saved = await db.get_lead_count(search_id)
-        print(f"[Pipeline] Error: {e} — {saved} leads were already saved")
+        print(f"[Pipeline] Error: {e} - {saved} leads were already saved")
         await db.update_search_status(search_id, "error", saved)
         search_progress[search_id] = {
             "status": "error", "stage": "error", "progress": saved, "total": saved,
-            "message": f"Error: {str(e)} — but {saved} leads were already saved!",
+            "message": f"Error: {str(e)} - but {saved} leads were already saved!",
             "logs": search_progress.get(search_id, {}).get("logs", []),
         }
 
@@ -766,16 +766,16 @@ def _detect_website_type(website: str) -> str:
 
 def _score_lead_formula(lead: dict, location: str = "") -> dict:
     """
-    LeadHunter Pro — Comprehensive Lead Scoring Algorithm v3
+    LeadHunter Pro - Comprehensive Lead Scoring Algorithm v3
     
     7 Scoring Pillars:
-      1. Website Opportunity    (0-35 pts) — No site / free site / bad site = gold
-      2. Business Credibility   (0-20 pts) — Reviews (logarithmic), rating
-      3. Area Affluence         (0-20 pts) — Tier 1 posh area = high buyer intent
-      4. Conversion Signals     (0-15 pts) — Ads, claimed listing, photos, phone
-      5. Category Match         (0-5 pts)  — High-value service categories
-      6. Business Name Intel    (0-5 pts)  — "Dr.", "Hospital" = premium client
-      7. Penalties              (up to -20) — Closed, ghost, unreachable
+      1. Website Opportunity    (0-35 pts) - No site / free site / bad site = gold
+      2. Business Credibility   (0-20 pts) - Reviews (logarithmic), rating
+      3. Area Affluence         (0-20 pts) - Tier 1 posh area = high buyer intent
+      4. Conversion Signals     (0-15 pts) - Ads, claimed listing, photos, phone
+      5. Category Match         (0-5 pts)  - High-value service categories
+      6. Business Name Intel    (0-5 pts)  - "Dr.", "Hospital" = premium client
+      7. Penalties              (up to -20) - Closed, ghost, unreachable
     
     Max theoretical: 100 | Min: 5 | Sweet spot: 70-95 = call immediately
     """
@@ -805,26 +805,26 @@ def _score_lead_formula(lead: dict, location: str = "") -> dict:
         points += 35  # No website = maximum opportunity
     elif website_type == "free_or_listing":
         # Wix/WordPress.com/Facebook/Practo = not a real website
-        points += 30  # Almost as good as no website — easy "upgrade to real site" pitch
+        points += 30  # Almost as good as no website - easy "upgrade to real site" pitch
     elif website_score >= 0:
         if website_score < 20:
             points += 32  # Terrible custom website
         elif website_score < 35:
-            points += 27  # Bad website — easy redesign sell
+            points += 27  # Bad website - easy redesign sell
         elif website_score < 50:
             points += 20  # Below average
         elif website_score < 65:
             points += 12  # Average
         elif website_score < 80:
-            points += 5   # Good website — hard sell
+            points += 5   # Good website - hard sell
         else:
-            points += 0   # Great website — skip
+            points += 0   # Great website - skip
     else:
-        points += 28  # Has website but couldn't analyze — likely broken
+        points += 28  # Has website but couldn't analyze - likely broken
 
     # ══════════════════════════════════════════════
     # 2. BUSINESS CREDIBILITY (0-20 pts)
-    # Logarithmic scaling — diminishing returns above 500 reviews
+    # Logarithmic scaling - diminishing returns above 500 reviews
     # 20 reviews → 6pts, 100 → 12pts, 500 → 16pts, 1000 → 18pts
     # ══════════════════════════════════════════════
     if reviews >= 20:
@@ -843,7 +843,7 @@ def _score_lead_formula(lead: dict, location: str = "") -> dict:
 
     # Rating quality (combined with reviews for reliability)
     if rating >= 4.5 and reviews >= 100:
-        points += 5   # Premium business — verified by volume
+        points += 5   # Premium business - verified by volume
     elif rating >= 4.3 and reviews >= 50:
         points += 4
     elif rating >= 4.0 and reviews >= 30:
@@ -853,10 +853,10 @@ def _score_lead_formula(lead: dict, location: str = "") -> dict:
     elif rating >= 3.5:
         points += 1
     elif 0 < rating < 3.0:
-        points -= 5   # Low rated — risky client, bigger problems than website
+        points -= 5   # Low rated - risky client, bigger problems than website
 
     # ══════════════════════════════════════════════
-    # 3. AREA AFFLUENCE (0-20 pts) — cached O(1) lookup
+    # 3. AREA AFFLUENCE (0-20 pts) - cached O(1) lookup
     # ══════════════════════════════════════════════
     area_tier = _get_area_tier_fast(location, address) if location else 0
 
@@ -883,7 +883,7 @@ def _score_lead_formula(lead: dict, location: str = "") -> dict:
         points += 4   # Reachable
 
     if is_running_ads:
-        points += 8   # HUGE signal — already spending on digital marketing
+        points += 8   # HUGE signal - already spending on digital marketing
 
     if is_claimed:
         points += 2   # Actively manages their listing = digitally aware
@@ -904,7 +904,7 @@ def _score_lead_formula(lead: dict, location: str = "") -> dict:
     if any(kw in cat_lower for kw in _HIGH_VALUE_CATEGORIES):
         points += 5
 
-    # Low-value categories — these businesses rarely buy websites
+    # Low-value categories - these businesses rarely buy websites
     low_value = ["grocery", "kirana", "general store", "pan shop", "paan",
                  "stationery", "hardware", "scrap", "laundry", "dhob",
                  "tailor", "cobbler", "plumber", "electrician", "mechanic"]
@@ -925,7 +925,7 @@ def _score_lead_formula(lead: dict, location: str = "") -> dict:
     # 7. PENALTIES
     # ══════════════════════════════════════════════
     if is_closed:
-        points -= 50  # Permanently closed — absolute skip
+        points -= 50  # Permanently closed - absolute skip
 
     if not phone and not has_website:
         points -= 5   # Unreachable
@@ -954,21 +954,21 @@ def _score_lead_formula(lead: dict, location: str = "") -> dict:
     ads_note = " + running Google Ads" if is_running_ads else ""
 
     if is_closed:
-        pitch = "⛔ Permanently closed — skip."
+        pitch = "⛔ Permanently closed - skip."
     elif not has_website or website_type == "free_or_listing":
         site_note = "No website" if not has_website else f"Only {website_type.replace('_', ' ')} site"
         if reviews >= 200:
-            pitch = f"{site_note}{area_note}{ads_note} — {reviews} reviews, established business. Easiest close."
+            pitch = f"{site_note}{area_note}{ads_note} - {reviews} reviews, established business. Easiest close."
         elif reviews >= 50:
-            pitch = f"{site_note} + {reviews} reviews{area_note}{ads_note} — ready for a real website."
+            pitch = f"{site_note} + {reviews} reviews{area_note}{ads_note} - ready for a real website."
         else:
-            pitch = f"{site_note}{area_note} — pitch starter package."
+            pitch = f"{site_note}{area_note} - pitch starter package."
     elif website_score < 35:
-        pitch = f"Poor website ({website_score}/100){area_note}{ads_note} — redesign opportunity."
+        pitch = f"Poor website ({website_score}/100){area_note}{ads_note} - redesign opportunity."
     elif website_score < 60:
-        pitch = f"Average website ({website_score}/100){area_note} — upgrade potential."
+        pitch = f"Average website ({website_score}/100){area_note} - upgrade potential."
     else:
-        pitch = f"Decent website ({website_score}/100){area_note} — focus on specific improvements."
+        pitch = f"Decent website ({website_score}/100){area_note} - focus on specific improvements."
 
     contact = score >= 45
 

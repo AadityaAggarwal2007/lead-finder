@@ -1,5 +1,5 @@
 """
-LeadHunter Pro — AI Engine (Gemini Flash 2.5)
+LeadHunter Pro - AI Engine (Gemini Flash 2.5)
 Scores and ranks leads for web design sales potential.
 Batches leads to minimize token usage.
 """
@@ -46,7 +46,7 @@ def _build_lead_summary(lead: dict) -> dict:
     return summary
 
 
-SYSTEM_PROMPT = """You are LeadHunter AI — a lead scoring engine for a web design & digital products agency in India.
+SYSTEM_PROMPT = """You are LeadHunter AI - a lead scoring engine for a web design & digital products agency in India.
 
 YOUR JOB: Score each business lead on how likely they are to BUY web design services or digital products.
 
@@ -62,7 +62,7 @@ MULTIPLIERS:
 - Running ads = already spends on digital = +10
 - Category that benefits from web presence (restaurants, hotels, shops) = +5
 
-OUTPUT FORMAT — respond with ONLY valid JSON array, no markdown:
+OUTPUT FORMAT - respond with ONLY valid JSON array, no markdown:
 [{
   "id": <lead_id>,
   "score": <1-100>,
@@ -151,7 +151,7 @@ async def score_leads_batch(leads: list) -> list:
                     "verdict": "WARM" if not has_site else "COLD",
                     "contact": not has_site,
                     "pitch": "Needs website" if not has_site else "Has existing website",
-                    "reason": "AI scoring failed — default score applied",
+                    "reason": "AI scoring failed - default score applied",
                 }
 
     # Attach scores back to leads

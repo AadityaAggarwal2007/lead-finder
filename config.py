@@ -1,5 +1,5 @@
 """
-LeadHunter Pro — Configuration
+LeadHunter Pro - Configuration
 """
 import os
 

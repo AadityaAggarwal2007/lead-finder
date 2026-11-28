@@ -1,5 +1,5 @@
 """
-LeadHunter Pro — Website Analyzer
+LeadHunter Pro - Website Analyzer
 Audits lead websites for quality, SEO, mobile-friendliness, SSL, speed.
 Uses Google PageSpeed Insights API (free, no key needed) + direct crawl.
 """
@@ -12,7 +12,7 @@ from config import PAGESPEED_API_URL
 async def analyze_website(url: str) -> dict:
     """
     Analyze a website's quality. Returns a dict with scores and findings.
-    Keeps API calls minimal — one PageSpeed call + one direct fetch.
+    Keeps API calls minimal - one PageSpeed call + one direct fetch.
     """
     analysis = {
         "url": url,
@@ -37,7 +37,7 @@ async def analyze_website(url: str) -> dict:
     analysis["url"] = url
 
     async with httpx.AsyncClient(timeout=15, follow_redirects=True, verify=False) as client:
-        # 1. Direct fetch — check reachability, basic SEO, tech detection
+        # 1. Direct fetch - check reachability, basic SEO, tech detection
         try:
             resp = await client.get(url, headers={
                 "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"
@@ -86,19 +86,19 @@ async def analyze_website(url: str) -> dict:
             # Identify issues
             issues = []
             if not analysis["has_ssl"]:
-                issues.append("No SSL/HTTPS — insecure website")
+                issues.append("No SSL/HTTPS - insecure website")
             if not analysis["is_mobile_friendly"]:
-                issues.append("Not mobile-friendly — missing viewport meta tag")
+                issues.append("Not mobile-friendly - missing viewport meta tag")
             if not analysis["has_proper_title"]:
-                issues.append("Missing or empty <title> tag — terrible for SEO")
+                issues.append("Missing or empty <title> tag - terrible for SEO")
             if not analysis["has_meta_description"]:
-                issues.append("No meta description — hurts search rankings")
+                issues.append("No meta description - hurts search rankings")
             if not analysis["has_h1"]:
-                issues.append("No H1 heading — bad for SEO structure")
+                issues.append("No H1 heading - bad for SEO structure")
             if analysis["load_time_ms"] > 3000:
-                issues.append(f"Slow load time ({analysis['load_time_ms']}ms) — users bounce after 3s")
+                issues.append(f"Slow load time ({analysis['load_time_ms']}ms) - users bounce after 3s")
             if len(techs) == 0:
-                issues.append("Basic/custom HTML — likely outdated website")
+                issues.append("Basic/custom HTML - likely outdated website")
             analysis["issues"] = issues
 
         except Exception as e:
@@ -106,7 +106,7 @@ async def analyze_website(url: str) -> dict:
             analysis["overall_score"] = 5  # Very bad = great lead!
             return analysis
 
-        # 2. PageSpeed Insights (mobile only — saves an API call)
+        # 2. PageSpeed Insights (mobile only - saves an API call)
         try:
             ps_url = f"{PAGESPEED_API_URL}?url={url}&strategy=mobile&category=performance&category=seo"
             ps_resp = await client.get(ps_url, timeout=30)
@@ -158,29 +158,29 @@ async def analyze_website(url: str) -> dict:
     
     if not analysis["is_reachable"]:
         report.append("🔴 CRITICAL: Website is DOWN or unreachable. Students searching for your coaching center online will see an error page and go to your competitor instead.")
-        recommendations.append("Fix hosting immediately — every day your site is down, you lose potential students.")
+        recommendations.append("Fix hosting immediately - every day your site is down, you lose potential students.")
     else:
         # SSL
         if not analysis["has_ssl"]:
             report.append("🔴 NO SSL/HTTPS: Your website shows 'Not Secure' warning in Chrome. Parents won't trust a site that Google marks as unsafe.")
-            recommendations.append("Install SSL certificate (free via Let's Encrypt) — this is the #1 trust signal for parents.")
+            recommendations.append("Install SSL certificate (free via Let's Encrypt) - this is the #1 trust signal for parents.")
         else:
             report.append("✅ SSL/HTTPS: Website is secure.")
 
         # Mobile
         if not analysis["is_mobile_friendly"]:
             report.append("🔴 NOT MOBILE-FRIENDLY: 70% of parents search for coaching centers on their phone. Your website breaks on mobile devices.")
-            recommendations.append("Make website responsive/mobile-friendly — you're losing 70% of potential leads.")
+            recommendations.append("Make website responsive/mobile-friendly - you're losing 70% of potential leads.")
         else:
             report.append("✅ Mobile-friendly: Works on phones.")
 
         # Speed
         if analysis["load_time_ms"] > 5000:
             report.append(f"🔴 VERY SLOW: Takes {analysis['load_time_ms']/1000:.1f} seconds to load. Users leave after 3 seconds.")
-            recommendations.append("Optimize images, enable caching, upgrade hosting — speed directly impacts admissions.")
+            recommendations.append("Optimize images, enable caching, upgrade hosting - speed directly impacts admissions.")
         elif analysis["load_time_ms"] > 3000:
             report.append(f"🟡 SLOW: Takes {analysis['load_time_ms']/1000:.1f} seconds to load. Should be under 3 seconds.")
-            recommendations.append("Optimize page speed — compress images and minify CSS/JS.")
+            recommendations.append("Optimize page speed - compress images and minify CSS/JS.")
         elif analysis["load_time_ms"] > 0:
             report.append(f"✅ Good speed: Loads in {analysis['load_time_ms']/1000:.1f} seconds.")
 
@@ -206,7 +206,7 @@ async def analyze_website(url: str) -> dict:
         # PageSpeed
         if analysis["pagespeed_mobile"] > 0 and analysis["pagespeed_mobile"] < 50:
             report.append(f"🔴 POOR GOOGLE SCORE: Google rates your mobile performance {analysis['pagespeed_mobile']}/100. This hurts your search ranking.")
-            recommendations.append("Improve Google PageSpeed score — optimize images, reduce JavaScript.")
+            recommendations.append("Improve Google PageSpeed score - optimize images, reduce JavaScript.")
         elif analysis["pagespeed_mobile"] >= 50:
             report.append(f"✅ Google PageSpeed: {analysis['pagespeed_mobile']}/100.")
 
@@ -214,21 +214,21 @@ async def analyze_website(url: str) -> dict:
         if analysis["technologies"]:
             report.append(f"🔧 Built with: {', '.join(analysis['technologies'])}")
         else:
-            report.append("🟡 Basic/custom HTML website — likely outdated technology.")
+            report.append("🟡 Basic/custom HTML website - likely outdated technology.")
             recommendations.append("Upgrade to a modern platform (WordPress/React) for better performance and easier updates.")
 
     # Summary verdict
     score = analysis["overall_score"]
     if score <= 20:
-        verdict = "Website is in CRITICAL condition — massive opportunity for improvement."
+        verdict = "Website is in CRITICAL condition - massive opportunity for improvement."
     elif score <= 40:
-        verdict = "Website has MAJOR issues — needs significant work to attract students online."
+        verdict = "Website has MAJOR issues - needs significant work to attract students online."
     elif score <= 60:
-        verdict = "Website is AVERAGE — several improvements can make it much more effective."
+        verdict = "Website is AVERAGE - several improvements can make it much more effective."
     elif score <= 80:
-        verdict = "Website is DECENT — minor improvements possible."
+        verdict = "Website is DECENT - minor improvements possible."
     else:
-        verdict = "Website is GOOD — limited scope for improvement."
+        verdict = "Website is GOOD - limited scope for improvement."
 
     analysis["detailed_report"] = report
     analysis["recommendations"] = recommendations
@@ -242,7 +242,7 @@ async def batch_analyze_websites(leads: list, progress_cb=None) -> list:
     """
     Analyze websites for all leads that have one.
     Returns leads with website_analysis populated.
-    Runs 5 at a time (safe — these are HTTP requests to different websites, not Google).
+    Runs 5 at a time (safe - these are HTTP requests to different websites, not Google).
     """
     semaphore = asyncio.Semaphore(20)
     total_with_website = sum(1 for l in leads if l.get("website"))

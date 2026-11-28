@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CRM Dashboard — {{ search.query }}</title>
+    <title>CRM Dashboard - {{ search.query }}</title>
     <link rel="stylesheet" href="/static/style.css">
     <style>
         .crm-wrap { max-width: 1400px; margin: 0 auto; padding: 20px; }
@@ -203,14 +203,14 @@
             const sc = score >= 70 ? 'hot' : score >= 45 ? 'warm' : 'cold';
             const status = l.call_status || '';
             const web = l.website ? `<a href="${l.website}" target="_blank" style="color:var(--accent)">🌐</a>` : '<span style="color:#34c759">None</span>';
-            const phone = l.phone ? `<a href="tel:${l.phone}" style="color:#fff">${l.phone}</a>` : '—';
-            const rating = l.rating ? `⭐${l.rating} (${l.review_count})` : '—';
+            const phone = l.phone ? `<a href="tel:${l.phone}" style="color:#fff">${l.phone}</a>` : '-';
+            const rating = l.rating ? `⭐${l.rating} (${l.review_count})` : '-';
             const notesEsc = (l.call_notes || '').replace(/"/g, '&quot;');
 
             return `<tr class="${status}">
                 <td><span class="score-pill score-${sc}">${score}</span></td>
                 <td style="cursor:pointer;color:var(--accent)" onclick="showDetail(${l.id})">${l.business_name || '?'}</td>
-                <td>${l.category || '—'}</td>
+                <td>${l.category || '-'}</td>
                 <td>${phone}</td>
                 <td>${rating}</td>
                 <td>${web}</td>
@@ -278,7 +278,7 @@
         const mapsUrl = raw.maps_url || '';
         const websiteInfo = lead.website
             ? `<a href="${lead.website}" target="_blank" style="color:var(--accent)">${lead.website}</a>`
-            : '<span style="color:#34c759">No Website — OPPORTUNITY!</span>';
+            : '<span style="color:#34c759">No Website - OPPORTUNITY!</span>';
         const reportBullets = (wa.detailed_report || []).map(r => `<li>${r}</li>`).join('');
         const recBullets = (wa.recommendations || []).map(r => `<li style="color:var(--accent)">${r}</li>`).join('');
 

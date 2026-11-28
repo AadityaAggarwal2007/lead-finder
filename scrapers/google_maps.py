@@ -1,5 +1,5 @@
 """
-LeadHunter Pro — Google Maps Scraper (v5 — Ranked Areas + CAPTCHA Protection)
+LeadHunter Pro - Google Maps Scraper (v5 - Ranked Areas + CAPTCHA Protection)
 Phase 1: Collect all place URLs across ranked areas (premium first)
 Phase 2: Visit each place to extract full details (reliable)
 """
@@ -17,9 +17,9 @@ FAILED_URLS_FILE = os.path.join(os.path.dirname(__file__), "..", "failed_urls.js
 
 
 def _get_sub_areas(location: str, max_tier: int = 3) -> list:
-    """Get areas ranked by affluence — supports multi-city comma-separated locations."""
+    """Get areas ranked by affluence - supports multi-city comma-separated locations."""
     
-    # Multi-city: "Delhi,Mumbai,Bangalore" — check FIRST before single-city
+    # Multi-city: "Delhi,Mumbai,Bangalore" - check FIRST before single-city
     if "," in location:
         combined = []
         seen = set()
@@ -50,7 +50,7 @@ def _get_sub_areas(location: str, max_tier: int = 3) -> list:
     return [location]
 
 
-PARALLEL_WORKERS = 8  # 32GB RAM PC — 8 pages at once
+PARALLEL_WORKERS = 8  # 32GB RAM PC - 8 pages at once
 
 CAPTCHA_CHECK_JS = '''() => {
     const body = document.body ? document.body.innerText : '';
@@ -180,7 +180,7 @@ async def scrape_google_maps(query: str, location: str, max_results: int = 200, 
                                 except Exception:
                                     continue
 
-                        # CAPTCHA detection — pause & retry
+                        # CAPTCHA detection - pause & retry
                         if await page.evaluate(CAPTCHA_CHECK_JS):
                             print(f"[GoogleMaps] ⚠️ CAPTCHA detected on W{worker_id+1} at {search_loc}! Pausing 30s...")
                             if progress_cb:
@@ -358,7 +358,7 @@ async def scrape_google_maps(query: str, location: str, max_results: int = 200, 
                             pct = round(phase2_progress["done"] / total_places * 100)
                             remaining = total_places - phase2_progress["done"]
                             await progress_cb("google_maps", phase2_progress["done"], total_places,
-                                f"📋 [{phase2_progress['done']}/{total_places}] W{worker_id+1}: {data.get('business_name', '?')} — {pct}% done, {remaining} left")
+                                f"📋 [{phase2_progress['done']}/{total_places}] W{worker_id+1}: {data.get('business_name', '?')} - {pct}% done, {remaining} left")
 
                     except Exception as e:
                         worker_failed.append(place_url)
@@ -367,7 +367,7 @@ async def scrape_google_maps(query: str, location: str, max_results: int = 200, 
                         if progress_cb and phase2_progress["done"] % 10 == 0:
                             pct = round(phase2_progress["done"] / total_places * 100)
                             await progress_cb("google_maps", phase2_progress["done"], total_places,
-                                f"⚠️ [{phase2_progress['done']}/{total_places}] W{worker_id+1}: FAILED — {pct}% done, {len(worker_failed)} failed")
+                                f"⚠️ [{phase2_progress['done']}/{total_places}] W{worker_id+1}: FAILED - {pct}% done, {len(worker_failed)} failed")
                         continue
 
                 await context.close()
